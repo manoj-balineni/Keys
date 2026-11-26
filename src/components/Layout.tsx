@@ -1,14 +1,19 @@
-import { useMemo, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { PanelLeftClose, PanelLeftOpen } from 'lucide-react'
 import { Logo } from './Logo'
 import { TestBanner } from './TestBanner'
 import { moduleFromPath, modules, sideNav, type ModuleId } from '../nav'
 
+type Indicator = { left: number; width: number; ready: boolean }
+
 export function Layout() {
   const location = useLocation()
   const navigate = useNavigate()
   const [collapsed, setCollapsed] = useState(false)
+  const navRef = useRef<HTMLElement>(null)
+  const btnRefs = useRef<Map<ModuleId, HTMLButtonElement>>(new Map())
+  const [indicator, setIndicator] = useState<Indicator>({ left: 0, width: 0, ready: false })
 
   const moduleId = useMemo(() => moduleFromPath(location.pathname), [location.pathname])
   const items = sideNav[moduleId]
@@ -17,11 +22,51 @@ export function Layout() {
     navigate(path)
   }
 
+  const updateIndicator = useCallback(() => {
+    const btn = btnRefs.current.get(moduleId)
+    if (!btn) return
+    setIndicator((prev) => ({
+      left: btn.offsetLeft,
+      width: btn.offsetWidth,
+      ready: prev.ready,
+    }))
+  }, [moduleId])
+
+  useLayoutEffect(() => {
+    updateIndicator()
+    // Enable transitions only after the first layout paint so the pill doesn't animate in from 0.
+    const id = requestAnimationFrame(() => {
+      setIndicator((prev) => (prev.ready ? prev : { ...prev, ready: true }))
+    })
+    return () => cancelAnimationFrame(id)
+  }, [updateIndicator, moduleId])
+
+  useEffect(() => {
+    const nav = navRef.current
+    if (!nav) return
+
+    const ro = new ResizeObserver(() => updateIndicator())
+    ro.observe(nav)
+    for (const btn of btnRefs.current.values()) {
+      ro.observe(btn)
+    }
+    window.addEventListener('resize', updateIndicator)
+    return () => {
+      ro.disconnect()
+      window.removeEventListener('resize', updateIndicator)
+    }
+  }, [updateIndicator])
+
   return (
     <div className="app-shell">
       <header className="top-nav">
         <Logo />
-        <nav className="module-switch" aria-label="Primary">
+        <nav ref={navRef} className="module-switch" aria-label="Primary">
+          <span
+            className={`module-switch-indicator${indicator.ready ? ' ready' : ''}`}
+            style={{ left: indicator.left, width: indicator.width }}
+            aria-hidden
+          />
           {modules.map((m) => {
             const Icon = m.icon
             const active = moduleId === m.id
@@ -29,6 +74,10 @@ export function Layout() {
               <button
                 key={m.id}
                 type="button"
+                ref={(el) => {
+                  if (el) btnRefs.current.set(m.id, el)
+                  else btnRefs.current.delete(m.id)
+                }}
                 className={`module-btn${active ? ' active' : ''}`}
                 onClick={() => switchModule(m.id, m.defaultPath)}
               >

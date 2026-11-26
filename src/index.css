@@ -87,24 +87,20 @@ a {
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  font-weight: 700;
-  font-size: 1.15rem;
-  letter-spacing: -0.02em;
+  height: 34px;
+  text-decoration: none;
 }
 
-.brand-mark {
-  width: 30px;
-  height: 30px;
-  border-radius: 999px;
-  background: linear-gradient(145deg, #14b8a6, #0f766e);
-  display: grid;
-  place-items: center;
-  color: white;
-  box-shadow: 0 6px 16px rgba(13, 148, 136, 0.28);
+.brand-logo {
+  display: block;
+  height: 32px;
+  width: auto;
+  object-fit: contain;
+  user-select: none;
 }
 
 .module-switch {
+  position: relative;
   display: inline-flex;
   gap: 4px;
   padding: 4px;
@@ -113,7 +109,30 @@ a {
   border: 1px solid var(--border);
 }
 
+.module-switch-indicator {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  border-radius: 999px;
+  background: var(--surface);
+  box-shadow:
+    0 1px 2px rgba(15, 23, 42, 0.06),
+    0 0 0 1px rgba(13, 148, 136, 0.06);
+  pointer-events: none;
+  z-index: 0;
+  will-change: left, width;
+}
+
+.module-switch-indicator.ready {
+  transition:
+    left 0.38s cubic-bezier(0.32, 0.72, 0, 1),
+    width 0.38s cubic-bezier(0.32, 0.72, 0, 1),
+    box-shadow 0.25s ease;
+}
+
 .module-btn {
+  position: relative;
+  z-index: 1;
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -124,7 +143,12 @@ a {
   border-radius: 999px;
   font-weight: 600;
   font-size: 0.92rem;
-  transition: 0.15s ease;
+  transition: color 0.22s ease, background 0.18s ease, transform 0.28s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.module-btn svg,
+.module-btn span {
+  transition: transform 0.28s cubic-bezier(0.32, 0.72, 0, 1), color 0.22s ease, opacity 0.22s ease;
 }
 
 .module-btn:hover {
@@ -133,9 +157,37 @@ a {
 }
 
 .module-btn.active {
-  background: var(--surface);
+  background: transparent;
   color: var(--teal-dark);
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+  transform: scale(1.02);
+}
+
+.module-btn.active:hover {
+  background: transparent;
+  color: var(--teal-dark);
+}
+
+.module-btn.active svg {
+  transform: scale(1.08);
+  color: var(--teal);
+}
+
+.module-btn.active span {
+  letter-spacing: -0.01em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .module-switch-indicator.ready,
+  .module-btn,
+  .module-btn svg,
+  .module-btn span {
+    transition: none;
+  }
+
+  .module-btn.active,
+  .module-btn.active svg {
+    transform: none;
+  }
 }
 
 .nav-right {
@@ -709,7 +761,7 @@ a {
 
 .chat-layout {
   display: grid;
-  grid-template-columns: 1fr 260px;
+  grid-template-columns: 260px 1fr;
   gap: 16px;
   min-height: calc(100vh - var(--header-h) - 96px);
 }

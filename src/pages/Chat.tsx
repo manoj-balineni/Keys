@@ -51,6 +51,43 @@ export function ChatPage() {
 
   return (
     <div className="chat-layout">
+      <aside className="chat-side">
+        <h3 style={{ margin: '0 0 4px' }}>Chat</h3>
+        <p className="muted" style={{ margin: '0 0 12px', fontSize: '0.85rem' }}>
+          Ask questions across the research library.
+        </p>
+        <button
+          type="button"
+          className="btn btn-primary"
+          style={{ width: '100%', borderRadius: 12 }}
+          onClick={() => {
+            const id = `chat-${Date.now()}`
+            setThreads((prev) => [
+              { id, title: 'New chat', preview: '0 quotes · Start asking…', messages: [] },
+              ...prev,
+            ])
+            setActiveId(id)
+          }}
+        >
+          New chat
+        </button>
+        <div className="sidebar-label" style={{ marginTop: 18, marginBottom: 4 }}>
+          RECENT
+        </div>
+        {threads.map((t) => (
+          <button
+            key={t.id}
+            type="button"
+            className="recent-item"
+            style={t.id === activeId ? { outline: '2px solid #99f6e4' } : undefined}
+            onClick={() => setActiveId(t.id)}
+          >
+            <strong>{t.title}</strong>
+            <span>{t.preview}</span>
+          </button>
+        ))}
+      </aside>
+
       <section className="chat-main">
         {active.messages.length === 0 ? (
           <h2>What do you want to know?</h2>
@@ -108,44 +145,6 @@ export function ChatPage() {
           </div>
         )}
       </section>
-
-      {/* Structural tweak vs original: recent chats sit on the right */}
-      <aside className="chat-side">
-        <h3 style={{ margin: '0 0 4px' }}>Chat</h3>
-        <p className="muted" style={{ margin: '0 0 12px', fontSize: '0.85rem' }}>
-          Ask questions across the research library.
-        </p>
-        <button
-          type="button"
-          className="btn btn-primary"
-          style={{ width: '100%', borderRadius: 12 }}
-          onClick={() => {
-            const id = `chat-${Date.now()}`
-            setThreads((prev) => [
-              { id, title: 'New chat', preview: '0 quotes · Start asking…', messages: [] },
-              ...prev,
-            ])
-            setActiveId(id)
-          }}
-        >
-          New chat
-        </button>
-        <div className="sidebar-label" style={{ marginTop: 18, marginBottom: 4 }}>
-          RECENT
-        </div>
-        {threads.map((t) => (
-          <button
-            key={t.id}
-            type="button"
-            className="recent-item"
-            style={t.id === activeId ? { outline: '2px solid #99f6e4' } : undefined}
-            onClick={() => setActiveId(t.id)}
-          >
-            <strong>{t.title}</strong>
-            <span>{t.preview}</span>
-          </button>
-        ))}
-      </aside>
     </div>
   )
 }
