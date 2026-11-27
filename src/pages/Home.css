@@ -1,30 +1,26 @@
-/* Glassmorphic homepage — scoped experiment. Does not affect app shell routes. */
+/* Glassmorphic homepage — builds on shared tokens from styles/glass.css */
 
 .home-glass {
-  --hg-ink: #0b1220;
-  --hg-ink-soft: rgba(15, 23, 42, 0.72);
-  --hg-muted: rgba(15, 23, 42, 0.55);
-  --hg-teal: #0d9488;
-  --hg-teal-deep: #0f766e;
-  --hg-glass: rgba(255, 255, 255, 0.42);
-  --hg-glass-strong: rgba(255, 255, 255, 0.58);
-  --hg-glass-dark: rgba(15, 23, 42, 0.18);
-  --hg-border: rgba(255, 255, 255, 0.55);
-  --hg-border-soft: rgba(255, 255, 255, 0.28);
-  --hg-shadow: 0 8px 32px rgba(15, 23, 42, 0.08), 0 2px 8px rgba(13, 148, 136, 0.06);
-  --hg-radius: 18px;
-  --hg-radius-sm: 12px;
+  --hg-ink: var(--ink);
+  --hg-ink-soft: var(--ink-soft);
+  --hg-muted: var(--muted);
+  --hg-teal: var(--teal);
+  --hg-teal-deep: var(--teal-dark);
+  --hg-glass: var(--glass);
+  --hg-glass-strong: var(--glass-strong);
+  --hg-glass-dark: var(--glass-dark);
+  --hg-border: var(--glass-border);
+  --hg-border-soft: var(--glass-border-soft);
+  --hg-shadow: var(--glass-shadow);
+  --hg-radius: var(--radius);
+  --hg-radius-sm: var(--radius-sm);
 
   position: relative;
   min-height: 100%;
   overflow-x: hidden;
   color: var(--hg-ink);
   font-family: "DM Sans", system-ui, sans-serif;
-  background:
-    radial-gradient(900px 520px at 12% -8%, rgba(94, 234, 212, 0.45), transparent 58%),
-    radial-gradient(780px 480px at 92% 8%, rgba(56, 189, 248, 0.28), transparent 55%),
-    radial-gradient(640px 420px at 70% 88%, rgba(13, 148, 136, 0.22), transparent 60%),
-    linear-gradient(165deg, #e8f7f5 0%, #f0f7fb 42%, #eef2f7 100%);
+  background: var(--atmosphere);
 }
 
 .home-glass *,
@@ -33,7 +29,7 @@
   box-sizing: border-box;
 }
 
-/* Atmospheric orbs */
+/* Atmospheric orbs — reuse shared classes when present, keep scoped fallbacks */
 .home-glass__orb {
   position: absolute;
   border-radius: 50%;
@@ -41,7 +37,7 @@
   pointer-events: none;
   z-index: 0;
   opacity: 0.7;
-  animation: home-orb-drift 18s ease-in-out infinite alternate;
+  animation: glass-orb-drift 18s ease-in-out infinite alternate;
 }
 
 .home-glass__orb--a {
@@ -70,15 +66,6 @@
   background: radial-gradient(circle at 50% 40%, rgba(45, 212, 191, 0.55), rgba(15, 118, 110, 0.1));
   animation-delay: -11s;
   animation-duration: 16s;
-}
-
-@keyframes home-orb-drift {
-  from {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  to {
-    transform: translate3d(18px, -24px, 0) scale(1.06);
-  }
 }
 
 .home-glass__grain {
@@ -114,8 +101,8 @@
   background: var(--hg-glass);
   border: 1px solid var(--hg-border);
   box-shadow: var(--hg-shadow);
-  backdrop-filter: blur(16px) saturate(1.25);
-  -webkit-backdrop-filter: blur(16px) saturate(1.25);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
   animation: home-fade-up 0.7s ease both;
 }
 
@@ -123,6 +110,7 @@
   display: inline-flex;
   align-items: center;
   text-decoration: none;
+  border-radius: 8px;
 }
 
 .home-glass__brand img {
@@ -152,7 +140,7 @@
 
 .home-glass__nav-link:hover {
   color: var(--hg-ink);
-  background: rgba(255, 255, 255, 0.45);
+  background: rgba(255, 255, 255, 0.55);
 }
 
 .home-glass__nav-cta {
@@ -204,10 +192,10 @@
   margin: 0 0 14px;
   padding: 6px 12px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.55);
   border: 1px solid var(--hg-border-soft);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: var(--glass-blur-sm);
+  -webkit-backdrop-filter: var(--glass-blur-sm);
   color: var(--hg-teal-deep);
   font-size: 0.75rem;
   font-weight: 700;
@@ -282,15 +270,15 @@
 }
 
 .home-glass__btn--ghost {
-  background: rgba(255, 255, 255, 0.38);
+  background: rgba(255, 255, 255, 0.55);
   border-color: var(--hg-border);
   color: var(--hg-ink);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: var(--glass-blur-sm);
+  -webkit-backdrop-filter: var(--glass-blur-sm);
 }
 
 .home-glass__btn--ghost:hover {
-  background: rgba(255, 255, 255, 0.55);
+  background: rgba(255, 255, 255, 0.78);
 }
 
 /* Hero glass preview panel */
@@ -301,8 +289,8 @@
   padding: 18px;
   background: linear-gradient(
     180deg,
-    rgba(255, 255, 255, 0.48) 0%,
-    rgba(255, 255, 255, 0.22) 100%
+    rgba(255, 255, 255, 0.62) 0%,
+    rgba(255, 255, 255, 0.38) 100%
   );
   border: 1px solid var(--hg-border);
   box-shadow: var(--hg-shadow);
@@ -345,12 +333,13 @@
   gap: 12px;
   padding: 12px 14px;
   border-radius: var(--hg-radius-sm);
-  background: rgba(255, 255, 255, 0.5);
-  border: 1px solid rgba(255, 255, 255, 0.65);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  backdrop-filter: var(--glass-blur-sm);
+  -webkit-backdrop-filter: var(--glass-blur-sm);
   box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
   animation: home-float 5.5s ease-in-out infinite;
+  color: var(--hg-ink);
 }
 
 .home-glass__chip:nth-child(2) {
@@ -369,7 +358,7 @@
   border-radius: 10px;
   display: grid;
   place-items: center;
-  background: rgba(13, 148, 136, 0.12);
+  background: rgba(13, 148, 136, 0.14);
   color: var(--hg-teal-deep);
   flex-shrink: 0;
 }
@@ -419,11 +408,11 @@
   border-radius: var(--hg-radius);
   text-decoration: none;
   color: inherit;
-  background: rgba(255, 255, 255, 0.36);
+  background: rgba(255, 255, 255, 0.55);
   border: 1px solid var(--hg-border-soft);
   box-shadow: 0 6px 24px rgba(15, 23, 42, 0.05);
-  backdrop-filter: blur(18px) saturate(1.15);
-  -webkit-backdrop-filter: blur(18px) saturate(1.15);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
   transition:
     transform 0.25s ease,
     background 0.25s ease,
@@ -433,8 +422,8 @@
 
 .home-glass__card:hover {
   transform: translateY(-4px);
-  background: rgba(255, 255, 255, 0.52);
-  border-color: rgba(255, 255, 255, 0.7);
+  background: rgba(255, 255, 255, 0.72);
+  border-color: rgba(255, 255, 255, 0.8);
   box-shadow: 0 14px 36px rgba(13, 148, 136, 0.12);
 }
 
@@ -444,7 +433,7 @@
   border-radius: 12px;
   display: grid;
   place-items: center;
-  background: rgba(13, 148, 136, 0.12);
+  background: rgba(13, 148, 136, 0.14);
   color: var(--hg-teal-deep);
   border: 1px solid rgba(255, 255, 255, 0.5);
 }
@@ -453,6 +442,7 @@
   margin: 0;
   font-size: 1.1rem;
   font-weight: 700;
+  color: var(--hg-ink);
 }
 
 .home-glass__card p {
@@ -460,7 +450,7 @@
   flex: 1;
   font-size: 0.9rem;
   line-height: 1.45;
-  color: var(--hg-muted);
+  color: var(--hg-ink-soft);
 }
 
 .home-glass__card-go {
@@ -481,10 +471,10 @@
   gap: 10px;
   padding: 14px 18px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.48);
   border: 1px solid var(--hg-border-soft);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: var(--glass-blur-sm);
+  -webkit-backdrop-filter: var(--glass-blur-sm);
   color: var(--hg-muted);
   font-size: 0.82rem;
   animation: home-fade-up 1s ease 0.22s both;

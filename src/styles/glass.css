@@ -1,0 +1,165 @@
+/**
+ * Shared Keys glassmorphic design tokens + utilities.
+ * Used by the homepage (.home-glass) and the app shell (.app-shell).
+ *
+ * WCAG notes:
+ * - Body/UI text uses solid dark inks (#0b1220 / #334155 / #475569), not washed gray-on-frost.
+ * - Content glass is intentionally more opaque (~72–86%) so blur doesn't drop contrast below AA.
+ * - Focus rings are teal + offset outline; active nav uses shape/weight in addition to color.
+ */
+
+:root {
+  /* Brand (kept for existing selectors) */
+  --teal: #0d9488;
+  --teal-dark: #0f766e;
+  --teal-soft: #ccfbf1;
+  --teal-muted: #5eead4;
+  --teal-bg: rgba(13, 148, 136, 0.12);
+  --teal-active: rgba(13, 148, 136, 0.16);
+
+  /* Ink — solid colors for readable type on frosted surfaces */
+  --ink: #0b1220;
+  --ink-soft: #334155; /* ~8.5:1 on white / light frost */
+  --muted: #475569; /* ~7:1 on white; safer than #64748b on glass */
+
+  /* Glass surfaces — prefer opacity that keeps text readable */
+  --glass: rgba(255, 255, 255, 0.55);
+  --glass-strong: rgba(255, 255, 255, 0.78);
+  --glass-panel: rgba(255, 255, 255, 0.82);
+  --glass-soft: rgba(255, 255, 255, 0.42);
+  --glass-tint: rgba(240, 253, 250, 0.55);
+  --glass-dark: rgba(15, 23, 42, 0.14);
+
+  --glass-border: rgba(255, 255, 255, 0.72);
+  --glass-border-soft: rgba(148, 163, 184, 0.38);
+  --glass-border-strong: rgba(100, 116, 139, 0.35);
+
+  --glass-blur: blur(18px) saturate(1.2);
+  --glass-blur-sm: blur(12px) saturate(1.15);
+  --glass-shadow:
+    0 8px 32px rgba(15, 23, 42, 0.08),
+    0 2px 8px rgba(13, 148, 136, 0.06);
+  --glass-shadow-sm:
+    0 4px 16px rgba(15, 23, 42, 0.05),
+    0 1px 3px rgba(15, 23, 42, 0.04);
+
+  --border: var(--glass-border-soft);
+  --border-strong: var(--glass-border-strong);
+  --surface: var(--glass-panel);
+  --canvas: #eef2f7;
+  --canvas-warm: #f0f7fb;
+
+  --danger: #b91c1c;
+  --warn-bg: rgba(255, 247, 237, 0.92);
+  --warn-text: #9a3412;
+
+  --shadow: var(--glass-shadow-sm);
+  --radius: 18px;
+  --radius-sm: 12px;
+  --radius-pill: 999px;
+  --sidebar-w: 212px;
+  --header-h: 66px; /* match flow-rail + brand/avatar docks */
+  --nav-inset-x: 14px;
+  --nav-inset-y: 14px;
+  --nav-gap: 10px;
+
+  --focus-ring: 0 0 0 3px rgba(13, 148, 136, 0.35);
+  --focus-outline: 2px solid var(--teal-dark);
+
+  /* Shared motion language (flow rail + rest of UI) */
+  --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-ease-soft: cubic-bezier(0.32, 0.72, 0, 1);
+  --motion-fast: 0.22s;
+  --motion-med: 0.35s;
+  --motion-slow: 0.55s;
+
+  /* Atmosphere shared with homepage — strong enough that frosted chrome reads as glass */
+  --atmosphere:
+    radial-gradient(920px 540px at 10% -6%, rgba(94, 234, 212, 0.52), transparent 58%),
+    radial-gradient(820px 500px at 94% 6%, rgba(56, 189, 248, 0.32), transparent 55%),
+    radial-gradient(680px 440px at 72% 90%, rgba(13, 148, 136, 0.26), transparent 60%),
+    linear-gradient(165deg, #dff7f3 0%, #eaf6fb 42%, #e8eef6 100%);
+}
+
+/* Frosted panel utility */
+.glass-panel {
+  background: var(--glass-panel);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+}
+
+.glass-chip {
+  background: var(--glass-strong);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--glass-shadow-sm);
+  backdrop-filter: var(--glass-blur-sm);
+  -webkit-backdrop-filter: var(--glass-blur-sm);
+}
+
+/* Atmospheric orbs + grain (Layout + Home) */
+.glass-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(40px);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.78;
+  animation: glass-orb-drift 18s ease-in-out infinite alternate;
+}
+
+.glass-orb--a {
+  width: 340px;
+  height: 340px;
+  top: 4%;
+  right: 4%;
+  background: radial-gradient(circle at 30% 30%, rgba(94, 234, 212, 0.75), rgba(13, 148, 136, 0.12));
+}
+
+.glass-orb--b {
+  width: 280px;
+  height: 280px;
+  top: 38%;
+  left: -5%;
+  background: radial-gradient(circle at 40% 40%, rgba(125, 211, 252, 0.6), rgba(14, 165, 233, 0.1));
+  animation-delay: -6s;
+  animation-duration: 22s;
+}
+
+.glass-orb--c {
+  width: 220px;
+  height: 220px;
+  bottom: 8%;
+  right: 18%;
+  background: radial-gradient(circle at 50% 40%, rgba(45, 212, 191, 0.5), rgba(15, 118, 110, 0.08));
+  animation-delay: -11s;
+  animation-duration: 16s;
+}
+
+@keyframes glass-orb-drift {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(18px, -24px, 0) scale(1.06);
+  }
+}
+
+.glass-grain {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glass-orb {
+    animation: none !important;
+  }
+}

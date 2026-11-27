@@ -1,5 +1,6 @@
 import { Navigate, Route, Routes } from 'react-router-dom'
 import { Layout } from './components/Layout'
+import { KeysIntro } from './components/KeysIntro'
 import { HomePage } from './pages/Home'
 import { FilesPage } from './pages/Files'
 import { ConnectionsPage } from './pages/Connections'
@@ -14,7 +15,9 @@ import { DashboardPage } from './pages/Dashboard'
 
 export default function App() {
   return (
-    <Routes>
+    <>
+      <KeysIntro />
+      <Routes>
       <Route path="/" element={<HomePage />} />
       <Route path="/home" element={<Navigate to="/" replace />} />
       <Route element={<Layout />}>
@@ -31,5 +34,6 @@ export default function App() {
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>
     </Routes>
+    </>
   )
 }

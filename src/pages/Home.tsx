@@ -132,7 +132,7 @@ export function HomePage() {
         </section>
 
         <footer className="home-glass__footer">
-          <span>Glass homepage experiment — app routes keep the current design.</span>
+          <span>Glass workspace — home and app share the same frosted Keys language.</span>
           <Link to="/input/files">Continue to Input / Files →</Link>
         </footer>
       </div>

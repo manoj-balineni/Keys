@@ -5,6 +5,8 @@ export type Draft = {
   name: string
   status: DraftStatus
   createdAt: string
+  sizeLabel?: string
+  title?: string
 }
 
 export type LibraryFolder = {
@@ -15,6 +17,19 @@ export type LibraryFolder = {
   type: string
   category: string
   brand: string
+}
+
+export type LibraryDoc = {
+  id: string
+  title: string
+  year: string
+  type: 'Interview' | 'Report' | 'Study' | 'Analysis' | 'Notes'
+  category: string
+  brand: string
+  country: string
+  personas: string[]
+  updatedAt: string
+  excerpt: string
 }
 
 export type KnowledgeZone = {
@@ -89,6 +104,153 @@ export const libraryFolders: LibraryFolder[] = [
     type: '—',
     category: '—',
     brand: '—',
+  },
+]
+
+export const libraryDocuments: LibraryDoc[] = [
+  {
+    id: 'doc-1',
+    title: 'Germany pharmacy counselling — cough & cold',
+    year: '2024',
+    type: 'Interview',
+    category: 'Cough & Cold',
+    brand: 'Aspirin',
+    country: 'Germany',
+    personas: ['Pharmacist', 'Consumer'],
+    updatedAt: '2024-11-12',
+    excerpt: 'Pharmacists emphasise trust at the shelf and clear symptom mapping before recommending OTC options.',
+  },
+  {
+    id: 'doc-2',
+    title: 'Priorin hair health CDJ deep dive',
+    year: '2024',
+    type: 'Study',
+    category: 'Hair Health',
+    brand: 'Priorin',
+    country: 'Germany',
+    personas: ['Consumer'],
+    updatedAt: '2024-09-03',
+    excerpt: 'Sufferers want credible proof early; packaging cues and HCP endorsement reduce abandonment.',
+  },
+  {
+    id: 'doc-3',
+    title: 'Bepanthen brand equity tracker',
+    year: '2022',
+    type: 'Report',
+    category: 'Dermatology',
+    brand: 'Bepanthen',
+    country: 'Germany',
+    personas: ['Consumer', 'HCP'],
+    updatedAt: '2022-06-18',
+    excerpt: 'Trust and gentleness remain core equities; regenerative claims need careful proof framing.',
+  },
+  {
+    id: 'doc-4',
+    title: 'US Claritin seasonal demand notes',
+    year: '2022',
+    type: 'Notes',
+    category: 'Allergy',
+    brand: 'Claritin',
+    country: 'United States',
+    personas: ['Consumer'],
+    updatedAt: '2022-04-02',
+    excerpt: 'Seasonality drives search spikes; pharmacy recommendation still converts fence-sitters.',
+  },
+  {
+    id: 'doc-5',
+    title: 'Talcid packaging clarity interviews',
+    year: '2024',
+    type: 'Interview',
+    category: 'Digestive',
+    brand: 'Talcid',
+    country: 'Germany',
+    personas: ['Consumer', 'Pharmacist'],
+    updatedAt: '2024-08-21',
+    excerpt: 'Shoppers struggle with claim hierarchy; pharmacists want faster on-pack differentiation.',
+  },
+  {
+    id: 'doc-6',
+    title: 'Canesten path-to-purchase map',
+    year: '2025',
+    type: 'Analysis',
+    category: 'Intimate Care',
+    brand: 'Canesten',
+    country: 'Germany',
+    personas: ['Consumer'],
+    updatedAt: '2025-02-14',
+    excerpt: 'Embarrassment shapes search behaviour; discreet packaging and clear next steps matter.',
+  },
+  {
+    id: 'doc-7',
+    title: 'Iberogast HCP recommendation study',
+    year: '2025',
+    type: 'Study',
+    category: 'Digestive',
+    brand: 'Iberogast',
+    country: 'Germany',
+    personas: ['HCP', 'Pharmacist'],
+    updatedAt: '2025-05-09',
+    excerpt: 'HCPs cite multi-symptom fit; evidence snippets help justify recommendation in short consults.',
+  },
+  {
+    id: 'doc-8',
+    title: 'Elevit prenatal journey synthesis',
+    year: '2026',
+    type: 'Report',
+    category: 'Prenatal',
+    brand: 'Elevit',
+    country: 'Germany',
+    personas: ['Consumer'],
+    updatedAt: '2026-01-20',
+    excerpt: 'Early pregnancy uncertainty increases reliance on trusted brands and midwife advice.',
+  },
+  {
+    id: 'doc-9',
+    title: 'Midol consumer pain points workshop',
+    year: '2020',
+    type: 'Analysis',
+    category: 'Pain Relief',
+    brand: 'Midol',
+    country: 'United States',
+    personas: ['Consumer'],
+    updatedAt: '2020-10-11',
+    excerpt: 'Unmet needs cluster around onset speed, lifestyle fit, and stigma around discussing symptoms.',
+  },
+  {
+    id: 'doc-10',
+    title: 'Aleve vs Tylenol shelf behaviour',
+    year: '2020',
+    type: 'Interview',
+    category: 'Pain Relief',
+    brand: 'Aleve',
+    country: 'United States',
+    personas: ['Consumer', 'Pharmacist'],
+    updatedAt: '2020-07-28',
+    excerpt: 'Duration claims compete with familiarity; pharmacists mediate when shoppers feel overwhelmed.',
+  },
+  {
+    id: 'doc-11',
+    title: 'Brazil digestive category scan',
+    year: '2024',
+    type: 'Report',
+    category: 'Digestive',
+    brand: 'Talcid',
+    country: 'Brazil',
+    personas: ['Consumer'],
+    updatedAt: '2024-03-16',
+    excerpt: 'Coverage is lighter than EU; pharmacy advice and family recommendation remain primary cues.',
+  },
+  {
+    id: 'doc-12',
+    title: 'Unfiled research dump — Q1',
+    year: 'Not set',
+    type: 'Notes',
+    category: 'Other',
+    brand: '—',
+    country: '—',
+    personas: [],
+    updatedAt: '2025-12-01',
+    excerpt: 'Needs metadata enrichment before it can power Insights reliably.',
   },
 ]
 

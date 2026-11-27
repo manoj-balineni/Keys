@@ -9,6 +9,7 @@ import {
   MessageSquare,
   Newspaper,
   Route,
+  Sparkles,
   Upload,
   Users,
 } from 'lucide-react'
@@ -22,10 +23,34 @@ export type NavItem = {
   icon: LucideIcon
 }
 
-export const modules: { id: ModuleId; label: string; icon: LucideIcon; defaultPath: string }[] = [
-  { id: 'input', label: 'Input', icon: Upload, defaultPath: '/input/files' },
-  { id: 'documents', label: 'Documents', icon: BookOpen, defaultPath: '/documents/library' },
-  { id: 'insights', label: 'Insights', icon: MessageSquare, defaultPath: '/insights/chat' },
+export const modules: {
+  id: ModuleId
+  label: string
+  hint: string
+  defaultPath: string
+  icon: LucideIcon
+}[] = [
+  {
+    id: 'input',
+    label: 'Input',
+    hint: 'Bring research in',
+    defaultPath: '/input/files',
+    icon: Upload,
+  },
+  {
+    id: 'documents',
+    label: 'Documents',
+    hint: 'Organize the library',
+    defaultPath: '/documents/library',
+    icon: BookOpen,
+  },
+  {
+    id: 'insights',
+    label: 'Insights',
+    hint: 'Ask and discover',
+    defaultPath: '/insights/chat',
+    icon: Sparkles,
+  },
 ]
 
 export const sideNav: Record<ModuleId, NavItem[]> = {
@@ -51,4 +76,8 @@ export function moduleFromPath(pathname: string): ModuleId {
   if (pathname.startsWith('/documents')) return 'documents'
   if (pathname.startsWith('/insights')) return 'insights'
   return 'input'
+}
+
+export function moduleStepIndex(id: ModuleId): number {
+  return modules.findIndex((m) => m.id === id)
 }

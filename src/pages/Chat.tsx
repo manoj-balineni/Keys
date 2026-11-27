@@ -78,8 +78,8 @@ export function ChatPage() {
           <button
             key={t.id}
             type="button"
-            className="recent-item"
-            style={t.id === activeId ? { outline: '2px solid #99f6e4' } : undefined}
+            className={`recent-item${t.id === activeId ? ' active' : ''}`}
+            aria-current={t.id === activeId ? 'true' : undefined}
             onClick={() => setActiveId(t.id)}
           >
             <strong>{t.title}</strong>
