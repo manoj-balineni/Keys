@@ -1,0 +1,524 @@
+/* Files empty hero — premium Keys unlock */
+.files-hero-drop {
+  --gaze-x: 0;
+  --gaze-y: 0;
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 22px;
+  padding: 36px 28px 32px;
+  border-radius: 22px;
+  border: 1.5px solid transparent;
+  background:
+    radial-gradient(
+      560px 420px at calc(50% + var(--gaze-x) * 22px) calc(36% + var(--gaze-y) * 16px),
+      rgba(15, 118, 110, 0.1),
+      transparent 60%
+    ),
+    radial-gradient(640px 360px at 86% 88%, rgba(148, 163, 184, 0.12), transparent 55%),
+    linear-gradient(168deg, #ffffff 0%, #f7fafc 46%, #eef4f6 100%);
+  background-clip: padding-box;
+  box-shadow: inset 0 0 0 1.5px rgba(148, 163, 184, 0.26);
+  transition:
+    background 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.files-hero-drop::before {
+  content: "";
+  position: absolute;
+  inset: -42%;
+  z-index: 0;
+  background: conic-gradient(
+    from 180deg,
+    transparent 0deg,
+    rgba(15, 118, 110, 0.16) 28deg,
+    transparent 78deg,
+    rgba(100, 116, 139, 0.1) 160deg,
+    transparent 220deg,
+    rgba(94, 234, 212, 0.12) 300deg,
+    transparent 360deg
+  );
+  animation: files-rim-spin 32s linear infinite;
+  opacity: 0.45;
+  pointer-events: none;
+  mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
+}
+
+.files-hero-drop:hover {
+  box-shadow:
+    inset 0 0 0 1.5px rgba(15, 118, 110, 0.28),
+    0 0 0 1px rgba(255, 255, 255, 0.4);
+}
+
+.files-hero-drop.dragover {
+  transform: scale(1.005);
+  box-shadow:
+    inset 0 0 0 2px rgba(15, 118, 110, 0.45),
+    0 0 0 10px rgba(15, 118, 110, 0.05);
+  background:
+    radial-gradient(600px 460px at 50% 34%, rgba(15, 118, 110, 0.16), transparent 62%),
+    linear-gradient(168deg, #ffffff 0%, #f0fdfa 48%, #e6f2f4 100%);
+}
+
+.files-hero-drop.dragover::before {
+  animation-duration: 10s;
+  opacity: 0.75;
+}
+
+.files-key {
+  position: relative;
+  z-index: 2;
+  width: min(72vw, 420px);
+  height: 240px;
+  display: grid;
+  place-items: center;
+  transform: translate3d(calc(var(--gaze-x) * 12px), calc(var(--gaze-y) * 8px), 0);
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.files-key-aura {
+  position: absolute;
+  width: 78%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, rgba(94, 234, 212, 0.28) 0%, rgba(15, 118, 110, 0.1) 42%, transparent 70%);
+  filter: blur(18px);
+  animation: files-key-aura 6.5s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite alternate;
+}
+
+.files-key-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(15, 118, 110, 0.18);
+  box-shadow: inset 0 0 20px rgba(255, 255, 255, 0.25);
+}
+
+.files-key-ring--a {
+  width: 58%;
+  aspect-ratio: 1;
+  animation: files-key-ring 5.8s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+
+.files-key-ring--b {
+  width: 78%;
+  aspect-ratio: 1;
+  border-style: dashed;
+  border-color: rgba(100, 116, 139, 0.2);
+  animation: files-key-ring-spin 28s linear infinite;
+  opacity: 0.7;
+}
+
+.files-key-beam {
+  position: absolute;
+  width: 78%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 90deg,
+    transparent 0deg,
+    rgba(94, 234, 212, 0.35) 18deg,
+    transparent 48deg
+  );
+  mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1px));
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1px));
+  animation: files-rim-spin 9s linear infinite;
+  opacity: 0.65;
+}
+
+.files-key-mark {
+  position: relative;
+  z-index: 3;
+  width: 86px;
+  height: 108px;
+  display: grid;
+  place-items: center;
+  animation:
+    files-key-float 5.2s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite alternate,
+    files-key-tick 9s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.files-key-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  filter:
+    drop-shadow(0 2px 0 rgba(255, 255, 255, 0.35))
+    drop-shadow(0 18px 30px rgba(15, 118, 110, 0.32));
+}
+
+.files-key-core {
+  position: absolute;
+  width: 42%;
+  aspect-ratio: 1;
+  top: 22%;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(240, 253, 250, 0.9), rgba(15, 118, 110, 0.15) 55%, transparent 72%);
+  filter: blur(6px);
+  animation: files-key-core 3.8s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite alternate;
+  pointer-events: none;
+}
+
+.files-key-spark {
+  --kx: 0px;
+  --ky: 0px;
+  --kdelay: 0s;
+  --kdur: 4s;
+  position: absolute;
+  left: 50%;
+  top: 42%;
+  width: 5px;
+  height: 5px;
+  margin: -2.5px;
+  border-radius: 999px;
+  background: radial-gradient(circle, #ecfeff, rgba(15, 118, 110, 0.55));
+  box-shadow: 0 0 10px rgba(94, 234, 212, 0.7);
+  animation: files-key-spark var(--kdur) cubic-bezier(0.4, 0, 0.2, 1) var(--kdelay) infinite;
+  opacity: 0;
+}
+
+.files-key-docs {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.files-key-doc {
+  --kx: 160px;
+  --ky: 0px;
+  --krot: 0deg;
+  --kdelay: 0s;
+  --kdur: 9s;
+  position: absolute;
+  left: 50%;
+  top: 42%;
+  width: 64px;
+  height: 82px;
+  margin: -41px 0 0 -32px;
+  animation: files-key-unlock var(--kdur) cubic-bezier(0.37, 0.01, 0.2, 1) var(--kdelay) infinite;
+  will-change: transform, opacity, filter;
+}
+
+.files-key-doc-face {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 13px;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.97), rgba(236, 241, 246, 0.82));
+  box-shadow:
+    0 16px 30px rgba(15, 23, 42, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.files-key-doc-lines {
+  position: absolute;
+  inset: 15px 11px auto;
+  height: 30px;
+  background:
+    linear-gradient(rgba(15, 118, 110, 0.2), rgba(15, 118, 110, 0.2)) 0 0 / 100% 3px no-repeat,
+    linear-gradient(rgba(15, 118, 110, 0.14), rgba(15, 118, 110, 0.14)) 0 9px / 74% 3px no-repeat,
+    linear-gradient(rgba(15, 118, 110, 0.1), rgba(15, 118, 110, 0.1)) 0 18px / 84% 3px no-repeat,
+    linear-gradient(rgba(15, 118, 110, 0.08), rgba(15, 118, 110, 0.08)) 0 27px / 56% 3px no-repeat;
+}
+
+.files-key-doc-tag {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 10px;
+  text-align: center;
+  font-size: 0.62rem;
+  font-weight: 750;
+  letter-spacing: 0.06em;
+  color: var(--teal-dark);
+  padding: 3px 0;
+  border-radius: 999px;
+  background: rgba(15, 118, 110, 0.1);
+}
+
+.files-hero-drop.dragover .files-key-aura {
+  animation-duration: 2.2s;
+  filter: blur(12px);
+}
+
+.files-hero-drop.dragover .files-key-ring--a {
+  animation-duration: 2s;
+  border-color: rgba(15, 118, 110, 0.4);
+  box-shadow:
+    inset 0 0 24px rgba(94, 234, 212, 0.25),
+    0 0 30px rgba(15, 118, 110, 0.12);
+}
+
+.files-hero-drop.dragover .files-key-beam {
+  animation-duration: 2.8s;
+  opacity: 1;
+}
+
+.files-hero-drop.dragover .files-key-doc {
+  animation-name: files-key-unlock-fast;
+  animation-duration: 1.4s;
+  animation-iteration-count: infinite;
+}
+
+.files-hero-drop.dragover .files-key-spark {
+  animation-duration: 1.8s;
+  opacity: 1;
+}
+
+.files-hero-drop.dragover .files-key-mark {
+  animation-duration: 2s;
+  transform: scale(1.05);
+}
+
+.files-hero-core {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  max-width: 28rem;
+  padding: 0;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  transform: translate3d(calc(var(--gaze-x) * -4px), calc(var(--gaze-y) * -3px), 0);
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.files-hero-core::before {
+  display: none;
+}
+
+.files-hero-kicker {
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--teal-dark);
+  text-shadow: none;
+  animation: files-copy-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.files-hero-title {
+  margin: 0;
+  font-size: clamp(1.55rem, 2.6vw, 2.05rem);
+  font-weight: 720;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+  text-shadow: none;
+  animation: files-copy-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+}
+
+.files-hero-sub {
+  margin: 0;
+  max-width: 36ch;
+  font-size: 0.98rem;
+  line-height: 1.45;
+  color: var(--ink-soft);
+  text-shadow: none;
+  animation: files-copy-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both;
+}
+
+.files-hero-formats {
+  margin: 2px 0 0;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  text-shadow: none;
+  animation: files-copy-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.28s both;
+}
+
+.btn-nav-lg {
+  margin-top: 4px;
+  padding: 12px 22px;
+  font-size: 0.98rem;
+  animation: files-copy-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.22s both;
+}
+
+.files-hero-core .btn-nav {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.94),
+    rgba(204, 251, 241, 0.58)
+  );
+  border-color: rgba(13, 148, 136, 0.28);
+  color: var(--teal-dark);
+  box-shadow:
+    0 10px 26px rgba(13, 148, 136, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.files-hero-core .btn-nav:hover {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.98),
+    rgba(153, 246, 228, 0.68)
+  );
+  border-color: rgba(13, 148, 136, 0.42);
+  color: var(--teal-dark);
+  box-shadow:
+    0 14px 32px rgba(13, 148, 136, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+@keyframes files-rim-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes files-key-aura {
+  from {
+    transform: scale(0.92);
+    opacity: 0.55;
+  }
+  to {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+}
+
+@keyframes files-key-ring {
+  0%,
+  100% {
+    transform: scale(0.96);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scale(1.04);
+    opacity: 0.95;
+  }
+}
+
+@keyframes files-key-ring-spin {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+@keyframes files-key-float {
+  from {
+    transform: translateY(4px);
+  }
+  to {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes files-key-tick {
+  0%,
+  72%,
+  100% {
+    filter: brightness(1);
+  }
+  78% {
+    filter: brightness(1.18);
+  }
+  84% {
+    filter: brightness(1);
+  }
+}
+
+@keyframes files-key-core {
+  from {
+    opacity: 0.45;
+    transform: translateX(-50%) scale(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) scale(1.15);
+  }
+}
+
+@keyframes files-key-spark {
+  0% {
+    transform: translate3d(var(--kx), var(--ky), 0) scale(0.4);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(0.15);
+    opacity: 0;
+  }
+}
+
+@keyframes files-key-unlock {
+  0% {
+    transform: translate3d(var(--kx), var(--ky), 0) rotate(var(--krot)) scale(0.86);
+    opacity: 0;
+    filter: blur(0);
+  }
+  10% {
+    opacity: 1;
+    transform: translate3d(var(--kx), var(--ky), 0) rotate(calc(var(--krot) + 3deg)) scale(1);
+    filter: blur(0);
+  }
+  36% {
+    transform: translate3d(calc(var(--kx) * 0.62), calc(var(--ky) * 0.55), 0)
+      rotate(calc(var(--krot) * 0.55)) scale(0.88);
+    opacity: 1;
+    filter: blur(0);
+  }
+  58% {
+    transform: translate3d(calc(var(--kx) * 0.28), calc(var(--ky) * 0.22), 0)
+      rotate(calc(var(--krot) * 0.2)) scale(0.58);
+    opacity: 0.72;
+    filter: blur(0.8px) brightness(1.05);
+  }
+  78% {
+    transform: translate3d(calc(var(--kx) * 0.08), calc(var(--ky) * 0.05), 0) rotate(0deg) scale(0.28);
+    opacity: 0.28;
+    filter: blur(3px) brightness(1.2) saturate(1.2);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(0.08);
+    opacity: 0;
+    filter: blur(6px) brightness(1.4) saturate(1.4);
+  }
+}
+
+@keyframes files-key-unlock-fast {
+  0% {
+    transform: translate3d(var(--kx), var(--ky), 0) rotate(var(--krot)) scale(1);
+    opacity: 1;
+    filter: blur(0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(0.1);
+    opacity: 0;
+    filter: blur(5px) brightness(1.35);
+  }
+}
+
+@keyframes files-copy-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+

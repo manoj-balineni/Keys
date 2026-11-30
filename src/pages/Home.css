@@ -41,29 +41,29 @@
 }
 
 .home-glass__orb--a {
-  width: 340px;
-  height: 340px;
-  top: 8%;
-  right: 6%;
-  background: radial-gradient(circle at 30% 30%, rgba(94, 234, 212, 0.85), rgba(13, 148, 136, 0.15));
+  width: 360px;
+  height: 360px;
+  top: 6%;
+  right: 2%;
+  background: radial-gradient(circle at 35% 35%, rgba(12, 61, 69, 0.58), rgba(7, 19, 31, 0.1));
 }
 
 .home-glass__orb--b {
-  width: 280px;
-  height: 280px;
+  width: 300px;
+  height: 300px;
   top: 42%;
-  left: -4%;
-  background: radial-gradient(circle at 40% 40%, rgba(125, 211, 252, 0.7), rgba(14, 165, 233, 0.12));
+  left: -6%;
+  background: radial-gradient(circle at 40% 40%, rgba(71, 85, 105, 0.45), rgba(15, 23, 42, 0.1));
   animation-delay: -6s;
   animation-duration: 22s;
 }
 
 .home-glass__orb--c {
-  width: 220px;
-  height: 220px;
-  bottom: 10%;
-  right: 22%;
-  background: radial-gradient(circle at 50% 40%, rgba(45, 212, 191, 0.55), rgba(15, 118, 110, 0.1));
+  width: 240px;
+  height: 240px;
+  bottom: 8%;
+  right: 20%;
+  background: radial-gradient(circle at 50% 40%, rgba(15, 118, 110, 0.4), rgba(7, 19, 31, 0.08));
   animation-delay: -11s;
   animation-duration: 16s;
 }

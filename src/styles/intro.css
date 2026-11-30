@@ -40,21 +40,21 @@
 .keys-intro__orb--a {
   top: -14%;
   left: -10%;
-  background: rgba(94, 234, 212, 0.55);
+  background: rgba(12, 61, 69, 0.48);
   animation: keys-intro-orb 7s var(--motion-ease) infinite alternate;
 }
 
 .keys-intro__orb--b {
   right: -12%;
   top: 20%;
-  background: rgba(56, 189, 248, 0.32);
+  background: rgba(7, 19, 31, 0.36);
   animation: keys-intro-orb 8s var(--motion-ease) 0.5s infinite alternate-reverse;
 }
 
 .keys-intro__orb--c {
   left: 30%;
   bottom: -20%;
-  background: rgba(13, 148, 136, 0.28);
+  background: rgba(15, 118, 110, 0.28);
   animation: keys-intro-orb 9s var(--motion-ease) 0.9s infinite alternate;
 }
 

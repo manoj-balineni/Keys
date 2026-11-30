@@ -1,0 +1,106 @@
+const KEY_DOCS = [
+  { label: 'PDF', x: '-168px', y: '-28px', rot: -16, delay: '0s', dur: '8.8s' },
+  { label: 'DOCX', x: '172px', y: '-18px', rot: 13, delay: '2.2s', dur: '9.2s' },
+  { label: 'PPTX', x: '-148px', y: '78px', rot: 9, delay: '4.4s', dur: '9s' },
+  { label: 'MD', x: '152px', y: '86px', rot: -11, delay: '6.5s', dur: '9.4s' },
+] as const
+
+const KEY_SPARKS = [
+  { x: '-62px', y: '-48px', delay: '0.2s', dur: '3.8s' },
+  { x: '58px', y: '-42px', delay: '0.9s', dur: '4.2s' },
+  { x: '-48px', y: '36px', delay: '1.5s', dur: '3.6s' },
+  { x: '52px', y: '44px', delay: '2.1s', dur: '4s' },
+  { x: '-18px', y: '-68px', delay: '0.5s', dur: '3.4s' },
+  { x: '22px', y: '62px', delay: '1.8s', dur: '3.9s' },
+] as const
+
+
+          <div className="files-key" aria-hidden>
+            <span className="files-key-aura" />
+            <span className="files-key-ring files-key-ring--a" />
+            <span className="files-key-ring files-key-ring--b" />
+            <span className="files-key-beam" />
+            <div className="files-key-mark">
+              <svg viewBox="0 0 96 120" className="files-key-svg" aria-hidden>
+                <defs>
+                  <linearGradient id="filesKeyMetal" x1="12%" y1="0%" x2="88%" y2="100%">
+                    <stop offset="0%" stopColor="#f0fdfa" />
+                    <stop offset="35%" stopColor="#5eead4" />
+                    <stop offset="78%" stopColor="#0d9488" />
+                    <stop offset="100%" stopColor="#115e59" />
+                  </linearGradient>
+                  <radialGradient id="filesKeyDepth" cx="48%" cy="40%" r="58%">
+                    <stop offset="0%" stopColor="#020617" />
+                    <stop offset="60%" stopColor="#0f172a" />
+                    <stop offset="100%" stopColor="#134e4a" />
+                  </radialGradient>
+                  <filter id="filesKeyGlow" x="-50%" y="-50%" width="200%" height="200%">
+                    <feGaussianBlur stdDeviation="2.2" result="b" />
+                    <feMerge>
+                      <feMergeNode in="b" />
+                      <feMergeNode in="SourceGraphic" />
+                    </feMerge>
+                  </filter>
+                </defs>
+                <path
+                  fill="url(#filesKeyMetal)"
+                  filter="url(#filesKeyGlow)"
+                  d="M48 10c-16.6 0-30 13.4-30 30 0 11.6 6.6 21.6 16.2 26.5L27 102c0 4.4 3.6 8 8 8h26c4.4 0 8-3.6 8-8l-7.2-35.5C71.4 61.6 78 51.6 78 40c0-16.6-13.4-30-30-30z"
+                />
+                <circle cx="48" cy="40" r="12.5" fill="url(#filesKeyDepth)" />
+                <path fill="url(#filesKeyDepth)" d="M43.5 53h9l3.8 47h-16.6l3.8-47z" />
+                <circle cx="44" cy="36" r="3.4" fill="#ecfeff" opacity="0.5" />
+              </svg>
+              <span className="files-key-core" />
+            </div>
+            {KEY_SPARKS.map((spark, i) => (
+              <span
+                key={i}
+                className="files-key-spark"
+                style={
+                  {
+                    '--kx': spark.x,
+                    '--ky': spark.y,
+                    '--kdelay': spark.delay,
+                    '--kdur': spark.dur,
+                  } as CSSProperties
+                }
+              />
+            ))}
+            <div className="files-key-docs">
+              {KEY_DOCS.map((doc) => (
+                <span
+                  key={doc.label}
+                  className="files-key-doc"
+                  style={
+                    {
+                      '--kx': doc.x,
+                      '--ky': doc.y,
+                      '--krot': `${doc.rot}deg`,
+                      '--kdelay': doc.delay,
+                      '--kdur': doc.dur,
+                    } as CSSProperties
+                  }
+                >
+                  <span className="files-key-doc-face">
+                    <span className="files-key-doc-lines" />
+                    <span className="files-key-doc-tag">{doc.label}</span>
+                  </span>
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <div className="files-hero-core">
+            <p className="files-hero-kicker">Unlock a private draft</p>
+            <h1 className="files-hero-title">Add a research file</h1>
+            <p className="files-hero-sub">
+              Drop a file to unlock a private draft — Keys suggests the metadata for you.
+            </p>
+            <button type="button" className="btn btn-nav btn-nav-lg" onClick={() => inputRef.current?.click()}>
+              <FileUp size={18} aria-hidden />
+              Select files
+            </button>
+            <p className="files-hero-formats">PDF · PPTX · DOCX · TXT · MD</p>
+          </div>
+

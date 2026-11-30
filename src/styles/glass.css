@@ -9,45 +9,50 @@
  */
 
 :root {
-  /* Brand (kept for existing selectors) */
-  --teal: #0d9488;
-  --teal-dark: #0f766e;
-  --teal-soft: #ccfbf1;
-  --teal-muted: #5eead4;
-  --teal-bg: rgba(13, 148, 136, 0.12);
-  --teal-active: rgba(13, 148, 136, 0.16);
+  /* Brand — teal stays as accent, not the whole atmosphere */
+  --teal: #0f766e;
+  --teal-dark: #115e59;
+  --teal-soft: #d7e4e8;
+  --teal-muted: #5b8a8a;
+  --teal-bg: rgba(15, 118, 110, 0.1);
+  --teal-active: rgba(15, 118, 110, 0.14);
+
+  /* Deep water / ink bloom accents */
+  --ink-bloom: #07131f;
+  --petrol: #0c3d45;
+  --mist: #c9d5de;
 
   /* Ink — solid colors for readable type on frosted surfaces */
   --ink: #0b1220;
   --ink-soft: #334155; /* ~8.5:1 on white / light frost */
   --muted: #475569; /* ~7:1 on white; safer than #64748b on glass */
 
-  /* Glass surfaces — prefer opacity that keeps text readable */
-  --glass: rgba(255, 255, 255, 0.55);
-  --glass-strong: rgba(255, 255, 255, 0.78);
-  --glass-panel: rgba(255, 255, 255, 0.82);
-  --glass-soft: rgba(255, 255, 255, 0.42);
-  --glass-tint: rgba(240, 253, 250, 0.55);
-  --glass-dark: rgba(15, 23, 42, 0.14);
+  /* Glass surfaces — cooler frost over deeper atmosphere */
+  --glass: rgba(248, 250, 252, 0.58);
+  --glass-strong: rgba(255, 255, 255, 0.8);
+  --glass-panel: rgba(252, 253, 254, 0.86);
+  --glass-soft: rgba(241, 245, 249, 0.48);
+  --glass-tint: rgba(226, 236, 240, 0.5);
+  --glass-dark: rgba(7, 19, 31, 0.16);
 
-  --glass-border: rgba(255, 255, 255, 0.72);
-  --glass-border-soft: rgba(148, 163, 184, 0.38);
-  --glass-border-strong: rgba(100, 116, 139, 0.35);
+  --glass-border: rgba(255, 255, 255, 0.7);
+  --glass-border-soft: rgba(100, 116, 139, 0.32);
+  --glass-border-strong: rgba(71, 85, 105, 0.36);
 
-  --glass-blur: blur(18px) saturate(1.2);
-  --glass-blur-sm: blur(12px) saturate(1.15);
+  --glass-blur: blur(18px) saturate(1.08);
+  --glass-blur-sm: blur(12px) saturate(1.05);
   --glass-shadow:
-    0 8px 32px rgba(15, 23, 42, 0.08),
-    0 2px 8px rgba(13, 148, 136, 0.06);
+    0 10px 34px rgba(7, 19, 31, 0.12),
+    0 2px 8px rgba(12, 61, 69, 0.08);
   --glass-shadow-sm:
-    0 4px 16px rgba(15, 23, 42, 0.05),
-    0 1px 3px rgba(15, 23, 42, 0.04);
+    0 4px 16px rgba(7, 19, 31, 0.07),
+    0 1px 3px rgba(15, 23, 42, 0.05);
 
   --border: var(--glass-border-soft);
   --border-strong: var(--glass-border-strong);
   --surface: var(--glass-panel);
-  --canvas: #eef2f7;
-  --canvas-warm: #f0f7fb;
+  --canvas: #f3f6f5;
+  --canvas-warm: #f7f9f8;
 
   --danger: #b91c1c;
   --warn-bg: rgba(255, 247, 237, 0.92);
@@ -63,7 +68,7 @@
   --nav-inset-y: 14px;
   --nav-gap: 10px;
 
-  --focus-ring: 0 0 0 3px rgba(13, 148, 136, 0.35);
+  --focus-ring: 0 0 0 3px rgba(15, 118, 110, 0.32);
   --focus-outline: 2px solid var(--teal-dark);
 
   /* Shared motion language (flow rail + rest of UI) */
@@ -73,12 +78,12 @@
   --motion-med: 0.35s;
   --motion-slow: 0.55s;
 
-  /* Atmosphere shared with homepage — strong enough that frosted chrome reads as glass */
+  /* Clean light field — bright, even, whisper of teal only */
   --atmosphere:
-    radial-gradient(920px 540px at 10% -6%, rgba(94, 234, 212, 0.52), transparent 58%),
-    radial-gradient(820px 500px at 94% 6%, rgba(56, 189, 248, 0.32), transparent 55%),
-    radial-gradient(680px 440px at 72% 90%, rgba(13, 148, 136, 0.26), transparent 60%),
-    linear-gradient(165deg, #dff7f3 0%, #eaf6fb 42%, #e8eef6 100%);
+    radial-gradient(880px 560px at 8% 0%, rgba(15, 118, 110, 0.06), transparent 62%),
+    radial-gradient(720px 480px at 100% 8%, rgba(100, 116, 139, 0.05), transparent 58%),
+    radial-gradient(640px 420px at 70% 100%, rgba(15, 118, 110, 0.04), transparent 60%),
+    linear-gradient(165deg, #f8faf9 0%, #f3f6f5 48%, #eef3f1 100%);
 }
 
 /* Frosted panel utility */
@@ -104,39 +109,42 @@
 .glass-orb {
   position: absolute;
   border-radius: 50%;
-  filter: blur(40px);
+  filter: blur(56px);
   pointer-events: none;
   z-index: 0;
-  opacity: 0.78;
+  opacity: 0.45;
   animation: glass-orb-drift 18s ease-in-out infinite alternate;
 }
 
 .glass-orb--a {
-  width: 340px;
-  height: 340px;
-  top: 4%;
-  right: 4%;
-  background: radial-gradient(circle at 30% 30%, rgba(94, 234, 212, 0.75), rgba(13, 148, 136, 0.12));
+  width: 380px;
+  height: 380px;
+  top: -10%;
+  right: -2%;
+  background: radial-gradient(circle at 40% 36%, rgba(148, 163, 184, 0.22), transparent 72%);
+  opacity: 0.4;
 }
 
 .glass-orb--b {
-  width: 280px;
-  height: 280px;
-  top: 38%;
-  left: -5%;
-  background: radial-gradient(circle at 40% 40%, rgba(125, 211, 252, 0.6), rgba(14, 165, 233, 0.1));
+  width: 320px;
+  height: 320px;
+  top: 42%;
+  left: -8%;
+  background: radial-gradient(circle at 42% 40%, rgba(15, 118, 110, 0.12), transparent 74%);
   animation-delay: -6s;
   animation-duration: 22s;
+  opacity: 0.38;
 }
 
 .glass-orb--c {
-  width: 220px;
-  height: 220px;
-  bottom: 8%;
-  right: 18%;
-  background: radial-gradient(circle at 50% 40%, rgba(45, 212, 191, 0.5), rgba(15, 118, 110, 0.08));
+  width: 260px;
+  height: 260px;
+  bottom: 6%;
+  right: 20%;
+  background: radial-gradient(circle at 48% 42%, rgba(94, 234, 212, 0.14), transparent 72%);
   animation-delay: -11s;
   animation-duration: 16s;
+  opacity: 0.35;
 }
 
 @keyframes glass-orb-drift {
@@ -153,7 +161,7 @@
   inset: 0;
   z-index: 1;
   pointer-events: none;
-  opacity: 0.03;
+  opacity: 0.018;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   background-size: 180px 180px;
 }
